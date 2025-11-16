@@ -45,6 +45,7 @@ The application allows users to search through a curated dataset of development 
 ## Features
 
 ### Core Functionality
+
 ✅ **Real-time Search**: Debounced search (500ms) that triggers automatically as you type
 ✅ **Relevance Scoring**: Results prioritized by relevance (Title > Description > Tags)
 ✅ **Category Filtering**: Filter results by technology category
@@ -54,6 +55,7 @@ The application allows users to search through a curated dataset of development 
 ✅ **Loading States**: Visual feedback during API requests
 
 ### Technical Features
+
 ✅ **Type-Safe API**: Full TypeScript coverage from frontend to backend
 ✅ **Pure Search Logic**: Testable, framework-agnostic search functions
 ✅ **RESTful API**: Clean API design with proper HTTP status codes
@@ -100,21 +102,25 @@ Rendered Results
 ## Tech Stack
 
 ### Frontend
+
 - **Next.js 15** - React framework with App Router
 - **React 18** - UI library with hooks
 - **TypeScript 5** - Type safety and better DX
 - **Tailwind CSS 3** - Utility-first CSS framework
 
 ### Backend
+
 - **Next.js API Routes** - Serverless API endpoints
 - **Node.js** - JavaScript runtime
 
 ### Testing
+
 - **Vitest 4** - Fast unit test framework
 - **Testing Library** - React component testing
 - **@vitest/coverage-v8** - Code coverage reporting
 
 ### Development Tools
+
 - **ESLint** - Code linting
 - **PostCSS** - CSS processing
 - **Autoprefixer** - CSS vendor prefixing
@@ -132,12 +138,14 @@ Rendered Results
 ### Installation
 
 1. **Clone the repository**
+
 ```bash
 git clone <repository-url>
 cd task-a
 ```
 
 2. **Install dependencies**
+
 ```bash
 # Using npm
 npm install
@@ -149,6 +157,7 @@ yarn install
 ### Running Locally
 
 1. **Start the development server**
+
 ```bash
 # Using npm
 npm run dev
@@ -158,11 +167,12 @@ yarn dev
 ```
 
 2. **Open your browser**
-Navigate to [http://localhost:3000](http://localhost:3000)
+   Navigate to [http://localhost:3000](http://localhost:3000)
 
 The application will automatically redirect to the search page.
 
 3. **Build for production**
+
 ```bash
 # Build
 npm run build
@@ -174,19 +184,22 @@ npm start
 ### Running with Docker
 
 1. **Build and run with Docker Compose**
+
 ```bash
 docker-compose up --build
 ```
 
 2. **Open your browser**
-Navigate to [http://localhost:3000](http://localhost:3000)
+   Navigate to [http://localhost:3000](http://localhost:3000)
 
 3. **Stop the container**
+
 ```bash
 docker-compose down
 ```
 
 **Alternative: Build and run manually**
+
 ```bash
 # Build the image
 docker build -t task-a-search .
@@ -248,16 +261,17 @@ Search endpoint that filters and paginates results from the dataset.
 
 #### Query Parameters
 
-| Parameter  | Type     | Required | Default | Description                                    |
-|------------|----------|----------|---------|------------------------------------------------|
+| Parameter  | Type     | Required | Default | Description                                      |
+| ---------- | -------- | -------- | ------- | ------------------------------------------------ |
 | `q`        | `string` | No       | -       | Search query (searches title, description, tags) |
-| `category` | `string` | No       | -       | Filter by category (case-insensitive)          |
-| `limit`    | `number` | No       | `10`    | Number of results per page (≥ 0)               |
-| `offset`   | `number` | No       | `0`     | Pagination offset (≥ 0)                        |
+| `category` | `string` | No       | -       | Filter by category (case-insensitive)            |
+| `limit`    | `number` | No       | `10`    | Number of results per page (≥ 0)                 |
+| `offset`   | `number` | No       | `0`     | Pagination offset (≥ 0)                          |
 
 #### Response Format
 
 **Success (200 OK)**
+
 ```json
 {
   "results": [
@@ -276,6 +290,7 @@ Search endpoint that filters and paginates results from the dataset.
 ```
 
 **Error (400 Bad Request)**
+
 ```json
 {
   "error": "Invalid query params: limit must be a non-negative integer"
@@ -283,6 +298,7 @@ Search endpoint that filters and paginates results from the dataset.
 ```
 
 **Error (500 Internal Server Error)**
+
 ```json
 {
   "error": "Internal server error"
@@ -292,21 +308,25 @@ Search endpoint that filters and paginates results from the dataset.
 #### Example Requests
 
 **Basic search**
+
 ```bash
 curl "http://localhost:3000/api/search?q=react"
 ```
 
 **Search with category filter**
+
 ```bash
 curl "http://localhost:3000/api/search?q=api&category=Backend"
 ```
 
 **Pagination**
+
 ```bash
 curl "http://localhost:3000/api/search?limit=5&offset=5"
 ```
 
 **Combined parameters**
+
 ```bash
 curl "http://localhost:3000/api/search?q=typescript&category=Web%20Development&limit=10&offset=0"
 ```
@@ -320,18 +340,20 @@ curl "http://localhost:3000/api/search?q=typescript&category=Web%20Development&l
 The search algorithm uses a weighted scoring system to rank results:
 
 | Match Type  | Score | Priority |
-|-------------|-------|----------|
+| ----------- | ----- | -------- |
 | Title       | 3     | Highest  |
 | Description | 2     | Medium   |
 | Tags        | 1     | Lowest   |
 
 **How it works:**
+
 1. Items are scored based on where the search query matches
 2. Scores are cumulative (e.g., matching in both title and description = 5 points)
 3. Results are sorted by score in descending order
 4. Higher scores appear first
 
 **Example:**
+
 - Search query: `"react"`
 - Item A: Title contains "react" → Score: 3
 - Item B: Description contains "react" → Score: 2
@@ -341,11 +363,13 @@ The search algorithm uses a weighted scoring system to rank results:
 ### Search Behavior
 
 1. **Text Search (`q` parameter)**
+
    - Case-insensitive substring matching
    - Searches across: title, description, and all tags
    - Empty or whitespace-only queries return all items
 
 2. **Category Filter (`category` parameter)**
+
    - Case-insensitive exact match
    - Filters results to only items in the specified category
    - Empty category returns items from all categories
@@ -365,6 +389,7 @@ The search algorithm uses a weighted scoring system to rank results:
 The project includes comprehensive unit tests with **100% code coverage**.
 
 **Test Coverage:**
+
 - ✅ 32 tests for search logic (`src/lib/search/search.test.ts`)
 - ✅ 25 tests for API route (`src/app/api/search/route.test.ts`)
 - ✅ **57 total tests**, all passing
@@ -373,6 +398,7 @@ The project includes comprehensive unit tests with **100% code coverage**.
 ### What's Tested
 
 **Search Logic (`search.ts`):**
+
 - ✅ Basic search functionality
 - ✅ Text search (title, description, tags)
 - ✅ Relevance scoring and sorting
@@ -383,6 +409,7 @@ The project includes comprehensive unit tests with **100% code coverage**.
 - ✅ `getCategories()` function
 
 **API Route (`route.ts`):**
+
 - ✅ Successful requests
 - ✅ Query parameter parsing
 - ✅ Validation errors (negative values, non-numeric inputs)
@@ -424,23 +451,27 @@ All files       |     100 |      100 |     100 |     100 |
 ## Code Quality
 
 ### TypeScript Strict Mode
+
 - All files use TypeScript with strict mode enabled
 - No implicit `any` types
 - Null and undefined checks enforced
 - Full type safety from frontend to backend
 
 ### ESLint Configuration
+
 - Next.js recommended rules
 - Consistent code style enforcement
 - Automatic on save (if configured in editor)
 
 ### Testing Standards
+
 - 100% code coverage on core logic
 - Edge case coverage
 - Error path testing
 - Mock and spy usage for isolated testing
 
 ### Best Practices
+
 - ✅ Separation of concerns (UI, API, logic)
 - ✅ Pure functions for testability
 - ✅ Input validation on server
@@ -457,6 +488,7 @@ All files       |     100 |      100 |     100 |     100 |
 ### Frontend Architecture
 
 **Component: `/task-a/page.tsx`**
+
 - Client-side React component (`"use client"`)
 - State management with `useState` hooks
 - Debounced search with `useEffect` (500ms delay)
@@ -465,6 +497,7 @@ All files       |     100 |      100 |     100 |     100 |
 - Responsive design with Tailwind CSS
 
 **Key Features:**
+
 - Automatic search on input change (debounced)
 - Category filter dropdown
 - Manual search button (optional)
@@ -475,6 +508,7 @@ All files       |     100 |      100 |     100 |     100 |
 ### Backend Architecture
 
 **API Route: `/api/search/route.ts`**
+
 - Next.js App Router API route
 - GET method only
 - Query parameter parsing and validation
@@ -483,6 +517,7 @@ All files       |     100 |      100 |     100 |     100 |
 - Proper HTTP status codes (200, 400, 500)
 
 **Validation Rules:**
+
 - `limit` and `offset` must be non-negative integers
 - Invalid inputs return 400 error with descriptive message
 - Unexpected errors return 500 with generic message
@@ -491,13 +526,16 @@ All files       |     100 |      100 |     100 |     100 |
 ### Search Logic
 
 **Module: `/lib/search/search.ts`**
+
 - Pure functions (no side effects)
 - Framework-agnostic (works outside Next.js)
 - Fully unit testable
 - Type-safe with TypeScript
 
 **Functions:**
+
 1. `searchItems(params: SearchParams): SearchResult`
+
    - Main search function
    - Filters by category and query
    - Scores and sorts results
@@ -512,11 +550,13 @@ All files       |     100 |      100 |     100 |     100 |
 ### Data Model
 
 **Dataset: `/lib/search/data.json`**
+
 - 12 development resources
 - 6 categories: Web Development, AI, Data Engineering, Backend, Mobile Development, DevOps
 - Each item has: id, title, description, category, tags[]
 
 **Categories:**
+
 - Web Development (3 items)
 - AI (3 items)
 - Backend (2 items)
@@ -528,16 +568,16 @@ All files       |     100 |      100 |     100 |     100 |
 
 ## Available Scripts
 
-| Command               | Description                                    |
-|-----------------------|------------------------------------------------|
-| `yarn dev`            | Start development server on port 3000          |
-| `yarn build`          | Build production-ready application             |
-| `yarn start`          | Start production server                        |
-| `yarn lint`           | Run ESLint for code quality                    |
-| `yarn test`           | Run tests in watch mode                        |
-| `yarn test:run`       | Run all tests once (CI/CD)                     |
-| `yarn test:ui`        | Run tests with Vitest UI                       |
-| `yarn test:coverage`  | Generate coverage report                       |
+| Command              | Description                           |
+| -------------------- | ------------------------------------- |
+| `yarn dev`           | Start development server on port 3000 |
+| `yarn build`         | Build production-ready application    |
+| `yarn start`         | Start production server               |
+| `yarn lint`          | Run ESLint for code quality           |
+| `yarn test`          | Run tests in watch mode               |
+| `yarn test:run`      | Run all tests once (CI/CD)            |
+| `yarn test:ui`       | Run tests with Vitest UI              |
+| `yarn test:coverage` | Generate coverage report              |
 
 ---
 
@@ -546,6 +586,7 @@ All files       |     100 |      100 |     100 |     100 |
 This project doesn't require any environment variables for basic functionality.
 
 For production deployment, you may want to configure:
+
 - `PORT` - Server port (default: 3000)
 - `NODE_ENV` - Environment (development/production)
 
@@ -570,26 +611,12 @@ For production deployment, you may want to configure:
 
 ---
 
-## Future Enhancements
-
-Potential improvements for production:
-- [ ] Fuzzy search (typo tolerance)
-- [ ] Search history
-- [ ] Bookmark/favorite items
-- [ ] Export results (CSV, JSON)
-- [ ] Advanced filters (multiple categories, date ranges)
-- [ ] Search analytics
-- [ ] Real-time collaboration
-- [ ] Database integration (PostgreSQL, MongoDB)
-- [ ] Full-text search engine (Elasticsearch, Algolia)
-
----
-
 ## Troubleshooting
 
 ### Common Issues
 
 **Port 3000 already in use**
+
 ```bash
 # Kill the process using port 3000
 lsof -ti:3000 | xargs kill -9
@@ -599,6 +626,7 @@ PORT=3001 yarn dev
 ```
 
 **Tests failing**
+
 ```bash
 # Clear cache and reinstall
 rm -rf node_modules yarn.lock
@@ -607,6 +635,7 @@ yarn test:run
 ```
 
 **Docker build fails**
+
 ```bash
 # Clean Docker cache
 docker system prune -a
