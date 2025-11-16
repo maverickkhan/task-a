@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "title": "Next.js Full-Stack Boilerplate",
+    "description": "Starter kit with Next.js, TypeScript, and Tailwind CSS. Includes authentication, database setup, and deployment configurations.",
+    "category": "Web Development",
+    "tags": ["nextjs", "typescript", "starter", "tailwind"]
+  },
+  {
+    "id": 2,
+    "title": "AI Search Service",
+    "description": "Service that indexes and searches documents using embeddings. Powered by OpenAI and vector databases for semantic search.",
+    "category": "AI",
+    "tags": ["ai", "search", "backend", "embeddings"]
+  },
+  {
+    "id": 3,
+    "title": "React Component Library",
+    "description": "Modern UI component library built with React and TypeScript. Fully accessible and customizable components.",
+    "category": "Web Development",
+    "tags": ["react", "components", "ui", "typescript"]
+  },
+  {
+    "id": 4,
+    "title": "Python Data Pipeline",
+    "description": "ETL pipeline for processing large datasets. Built with Python, Pandas, and Apache Airflow for orchestration.",
+    "category": "Data Engineering",
+    "tags": ["python", "etl", "data", "airflow"]
+  },
+  {
+    "id": 5,
+    "title": "Machine Learning Model Trainer",
+    "description": "Framework for training and evaluating ML models. Supports PyTorch and TensorFlow with experiment tracking.",
+    "category": "AI",
+    "tags": ["ml", "pytorch", "tensorflow", "training"]
+  },
+  {
+    "id": 6,
+    "title": "REST API Boilerplate",
+    "description": "Production-ready REST API built with Node.js and Express. Includes authentication, validation, and comprehensive testing.",
+    "category": "Backend",
+    "tags": ["nodejs", "express", "api", "rest"]
+  },
+  {
+    "id": 7,
+    "title": "GraphQL Server Template",
+    "description": "GraphQL server implementation with Apollo Server. Features subscriptions, dataloaders, and type-safe schema.",
+    "category": "Backend",
+    "tags": ["graphql", "apollo", "backend", "typescript"]
+  },
+  {
+    "id": 8,
+    "title": "Mobile App Starter",
+    "description": "Cross-platform mobile application built with React Native. Includes navigation, state management, and native modules.",
+    "category": "Mobile Development",
+    "tags": ["react-native", "mobile", "ios", "android"]
+  },
+  {
+    "id": 9,
+    "title": "Real-time Chat Application",
+    "description": "WebSocket-based chat app with message persistence. Built with Socket.io and Redis for scalability.",
+    "category": "Web Development",
+    "tags": ["websocket", "chat", "realtime", "socketio"]
+  },
+  {
+    "id": 10,
+    "title": "Kubernetes Deployment Scripts",
+    "description": "Collection of Kubernetes manifests and Helm charts for deploying microservices. Includes monitoring and logging setup.",
+    "category": "DevOps",
+    "tags": ["kubernetes", "devops", "deployment", "helm"]
+  },
+  {
+    "id": 11,
+    "title": "Image Recognition API",
+    "description": "Computer vision API for image classification and object detection. Uses pre-trained models and custom fine-tuning.",
+    "category": "AI",
+    "tags": ["ai", "computer-vision", "api", "detection"]
+  },
+  {
+    "id": 12,
+    "title": "Data Visualization Dashboard",
+    "description": "Interactive dashboard for data analytics built with D3.js and React. Features real-time updates and export capabilities.",
+    "category": "Data Engineering",
+    "tags": ["visualization", "d3", "dashboard", "analytics"]
+  }
+]
